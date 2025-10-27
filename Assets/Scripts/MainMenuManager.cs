@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 public class MainMenuManager : MonoBehaviour
 {
 
@@ -24,5 +25,11 @@ public class MainMenuManager : MonoBehaviour
         {
             modeText.text = "MODE: VERSUS";
         }
+    }
+
+    //SceneManager.LoadScene("SampleScene");
+    public void OnPlayButtonPressed()
+    {
+        SceneManager.LoadScene("GamePlay");
     }
 }
