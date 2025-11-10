@@ -74,17 +74,17 @@ public class GameManager : MonoBehaviour
 
         else if (Input.GetKeyDown(KeyCode.RightArrow) == true)
         {
-            print(aRight);
+            InputAction?.Invoke(aRight);
         }
 
         else if (Input.GetKeyDown(KeyCode.DownArrow) == true)
         {
-            print(aDown);
+            InputAction?.Invoke(aDown);
         }
 
         else if (Input.GetKeyDown(KeyCode.UpArrow) == true)
         {
-            print(aUp);
+            InputAction?.Invoke(aUp);
         }
 
     }
