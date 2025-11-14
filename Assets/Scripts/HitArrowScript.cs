@@ -9,19 +9,18 @@ public class HitArrowScript : MonoBehaviour
     private void Start()
     {
         pos = transform.position;
-        arrowSpeed = 0.05f;
+        arrowSpeed = 0.1f;
     }
     private void FixedUpdate()
     {
-        /*
-        Vector3 pos = transform.position;
-        pos.x += speed * Time.deltaTime;
-        transform.position = pos;
-         */
 
         // Move arrow downwards a bit
         pos.y -= arrowSpeed;
         transform.position = pos;
 
+        if(transform.position.y < -7)
+        {
+            HitArrowManager.Instance.ArrowWasHit(gameObject);
+        }
     }
 }

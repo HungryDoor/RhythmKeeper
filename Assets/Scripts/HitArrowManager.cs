@@ -8,14 +8,22 @@ using Random = UnityEngine.Random;
 
 public class HitArrowManager : MonoBehaviour
 {
+    // keep track of the fixed update interval and the manager instance
     int currentFixedUpdate;
     private static HitArrowManager _instance;
+
+    // list of all hit arrows to click and their starting height
     private List<GameObject> LeftList;
     private List<GameObject> RightList;
     private List<GameObject> UpList;
     private List<GameObject> DownList;
     private Vector3 startPos;
 
+    // position of arrowObject to compare to hit arrow and if the game has ended
+    private float arrowLocation;
+    bool GameOverYeah;
+
+    // hold info on spawnable prefab arrows to hit
     public GameObject HitArrowLeft, HitArrowRight, HitArrowUp, HitArrowDown;
 
     // Create singleton hit arrow manager
@@ -47,6 +55,7 @@ public class HitArrowManager : MonoBehaviour
         }
     }
 
+    // assign variable values and observer connections
     private void Start()
     {
         LeftList = new List<GameObject>();
@@ -54,11 +63,15 @@ public class HitArrowManager : MonoBehaviour
         UpList = new List<GameObject>();
         DownList = new List<GameObject>();
 
+        arrowLocation = 0f;
         currentFixedUpdate = 0;
+        GameOverYeah = false;
         startPos = gameObject.transform.position;
 
         GameManager.Instance.InputAction += ArrowWasHit;
     }
+
+    public Action<float> percentOffAlarm;
 
     /*
     void DropApple()
@@ -69,11 +82,13 @@ public class HitArrowManager : MonoBehaviour
     }
     */
 
+
+    // create new arrows for the user to hit
     private void FixedUpdate()
     {
         currentFixedUpdate = (currentFixedUpdate + 1) % 32;
 
-        if(currentFixedUpdate == 0)
+        if(currentFixedUpdate == 0 && !GameOverYeah)
         {
             GameObject newArrow = null;
 
@@ -101,7 +116,8 @@ public class HitArrowManager : MonoBehaviour
         }
     }
 
-    private void ArrowWasHit(GameObject arrowObject)
+    // establish which arrow should be hit and remove it
+    public void ArrowWasHit(GameObject arrowObject)
     {
         GameObject hitArrow = null;
         try
@@ -130,10 +146,26 @@ public class HitArrowManager : MonoBehaviour
                 DownList.RemoveAt(0);
             }
 
-            //.transform.position.y
+            percentOffAlarm?.Invoke(arrowLocation - hitArrow.transform.position.y);
+
             Destroy(hitArrow);
         }
-        catch { print("-1000"); }
+        catch { percentOffAlarm?.Invoke(1000.0f); }
+    }
+
+    public void GiveArrowDistance(float arrowDistance)
+    {
+        arrowLocation = arrowDistance;
+    }
+
+    public void EndGameClear()
+    {
+        GameOverYeah = true;
+        LeftList.ForEach(GameObject => Destroy(GameObject));
+        RightList.ForEach(GameObject => Destroy(GameObject));
+        DownList.ForEach(GameObject => Destroy(GameObject));
+        UpList.ForEach(GameObject => Destroy(GameObject));
+
     }
 
 }

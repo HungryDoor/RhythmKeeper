@@ -65,6 +65,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // register input and inform others
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.LeftArrow) == true)
