@@ -61,6 +61,7 @@ public class CanvasManager : MonoBehaviour
 
     public void ReturnHome()
     {
+        Time.timeScale = 1.0f;
         SceneManager.LoadScene("MainMenu");
     }
 }
