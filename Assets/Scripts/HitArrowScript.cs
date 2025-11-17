@@ -9,7 +9,7 @@ public class HitArrowScript : MonoBehaviour
     private void Start()
     {
         pos = transform.position;
-        arrowSpeed = 0.1f;
+        arrowSpeed = 0.18f;
     }
     private void FixedUpdate()
     {

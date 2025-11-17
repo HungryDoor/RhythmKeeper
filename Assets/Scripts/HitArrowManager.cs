@@ -21,7 +21,6 @@ public class HitArrowManager : MonoBehaviour
 
     // position of arrowObject to compare to hit arrow and if the game has ended
     int difficultySpeed;
-    private float arrowLocation;
     bool GameOverYeah;
 
     // hold info on spawnable prefab arrows to hit
@@ -64,7 +63,6 @@ public class HitArrowManager : MonoBehaviour
         UpList = new List<GameObject>();
         DownList = new List<GameObject>();
 
-        arrowLocation = 0f;
         difficultySpeed = 0;
         currentFixedUpdate = 0;
         GameOverYeah = false;
@@ -88,7 +86,7 @@ public class HitArrowManager : MonoBehaviour
     // create new arrows for the user to hit
     private void FixedUpdate()
     {
-        currentFixedUpdate = (currentFixedUpdate + 1) % 32;
+        currentFixedUpdate = (currentFixedUpdate + 1) % 15;
 
         if(currentFixedUpdate == 0 && !GameOverYeah)
         {
@@ -118,7 +116,7 @@ public class HitArrowManager : MonoBehaviour
             if(difficultySpeed >= 16)
             {
                 difficultySpeed = 0;
-                Time.timeScale += 0.05f;
+                //Time.timeScale += 0.05f;
             }
         }
     }
@@ -153,16 +151,11 @@ public class HitArrowManager : MonoBehaviour
                 DownList.RemoveAt(0);
             }
 
-            percentOffAlarm?.Invoke(arrowLocation - hitArrow.transform.position.y);
+            percentOffAlarm?.Invoke(arrowObject.transform.position.y - hitArrow.transform.position.y);
 
             Destroy(hitArrow);
         }
         catch { percentOffAlarm?.Invoke(1000.0f); }
-    }
-
-    public void GiveArrowDistance(float arrowDistance)
-    {
-        arrowLocation = arrowDistance;
     }
 
     public void EndGameClear()

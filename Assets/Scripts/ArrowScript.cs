@@ -3,7 +3,8 @@ using UnityEngine.U2D;
 
 public class ArrowScript : MonoBehaviour
 {
-    public SpriteShapeRenderer daColor;
+    private SpriteShapeRenderer daColor;
+    private AudioSource daSound;
     private Color baseColor;
     private int fadeTime;
     private float hightLocation;
@@ -12,6 +13,8 @@ public class ArrowScript : MonoBehaviour
     void Start()
     {
         daColor = GetComponent<SpriteShapeRenderer>();
+        daSound = GetComponent<AudioSource>();
+        daSound.SetScheduledStartTime(0.15);
         GameManager.Instance.ArrowConnector(gameObject);
         GameManager.Instance.InputAction += OnClick;
         hightLocation = gameObject.transform.position.y;
@@ -24,8 +27,8 @@ public class ArrowScript : MonoBehaviour
         {
             daColor.color = new Color(1.0f,1.0f,1.0f,1.0f);
             fadeTime = 15;
+            daSound.Play();
             Glow();
-            HitArrowManager.Instance.GiveArrowDistance(hightLocation);
         }
     }
 
@@ -36,7 +39,7 @@ public class ArrowScript : MonoBehaviour
         if(fadeTime != 0)
         {
             fadeTime--;
-            Invoke("Glow", 0.012f);
+            Invoke("Glow", 0.015f);
         }
         else
         {
