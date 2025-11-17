@@ -20,6 +20,7 @@ public class HitArrowManager : MonoBehaviour
     private Vector3 startPos;
 
     // position of arrowObject to compare to hit arrow and if the game has ended
+    int difficultySpeed;
     private float arrowLocation;
     bool GameOverYeah;
 
@@ -64,6 +65,7 @@ public class HitArrowManager : MonoBehaviour
         DownList = new List<GameObject>();
 
         arrowLocation = 0f;
+        difficultySpeed = 0;
         currentFixedUpdate = 0;
         GameOverYeah = false;
         startPos = gameObject.transform.position;
@@ -91,7 +93,6 @@ public class HitArrowManager : MonoBehaviour
         if(currentFixedUpdate == 0 && !GameOverYeah)
         {
             GameObject newArrow = null;
-
             switch (Random.Range(0, 4))
             {
                 case 0:
@@ -112,7 +113,13 @@ public class HitArrowManager : MonoBehaviour
                     break;
             }
                 newArrow.transform.position = startPos + newArrow.transform.position;
-            
+
+            difficultySpeed++;
+            if(difficultySpeed >= 16)
+            {
+                difficultySpeed = 0;
+                Time.timeScale += 0.05f;
+            }
         }
     }
 
