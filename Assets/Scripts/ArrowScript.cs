@@ -14,7 +14,7 @@ public class ArrowScript : MonoBehaviour
     {
         daColor = GetComponent<SpriteShapeRenderer>();
         daSound = GetComponent<AudioSource>();
-        daSound.SetScheduledStartTime(0.15);
+        daSound.SetScheduledStartTime(0.2);
         GameManager.Instance.ArrowConnector(gameObject);
         GameManager.Instance.InputAction += OnClick;
         hightLocation = gameObject.transform.position.y;
@@ -25,9 +25,9 @@ public class ArrowScript : MonoBehaviour
     {
         if (arrowName == gameObject)
         {
+            daSound.Play();
             daColor.color = new Color(1.0f,1.0f,1.0f,1.0f);
             fadeTime = 15;
-            daSound.Play();
             Glow();
         }
     }

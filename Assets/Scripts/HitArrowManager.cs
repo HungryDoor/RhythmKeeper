@@ -19,9 +19,9 @@ public class HitArrowManager : MonoBehaviour
     private List<GameObject> DownList;
     private Vector3 startPos;
 
-    // position of arrowObject to compare to hit arrow and if the game has ended
-    int difficultySpeed;
+    // keep track of if the player has failed or not and the rate of which the next note appears
     bool GameOverYeah;
+    int nextNoteRate;
 
     // hold info on spawnable prefab arrows to hit
     public GameObject HitArrowLeft, HitArrowRight, HitArrowUp, HitArrowDown;
@@ -63,8 +63,8 @@ public class HitArrowManager : MonoBehaviour
         UpList = new List<GameObject>();
         DownList = new List<GameObject>();
 
-        difficultySpeed = 0;
-        currentFixedUpdate = 0;
+        currentFixedUpdate = -4;
+        nextNoteRate = 1;
         GameOverYeah = false;
         startPos = gameObject.transform.position;
 
@@ -73,20 +73,11 @@ public class HitArrowManager : MonoBehaviour
 
     public Action<float> percentOffAlarm;
 
-    /*
-    void DropApple()
-    {
-        GameObject apple = Instantiate<GameObject>(applePrefab);
-    apple.transform.position = transform.position;
-        Invoke("DropApple", appleDropDelay);
-    }
-    */
-
 
     // create new arrows for the user to hit
     private void FixedUpdate()
     {
-        currentFixedUpdate = (currentFixedUpdate + 1) % 15;
+        currentFixedUpdate = (currentFixedUpdate + nextNoteRate) % 30;
 
         if(currentFixedUpdate == 0 && !GameOverYeah)
         {
@@ -110,14 +101,8 @@ public class HitArrowManager : MonoBehaviour
                     DownList.Add(newArrow);
                     break;
             }
-                newArrow.transform.position = startPos + newArrow.transform.position;
-
-            difficultySpeed++;
-            if(difficultySpeed >= 16)
-            {
-                difficultySpeed = 0;
-                //Time.timeScale += 0.05f;
-            }
+            newArrow.transform.position = startPos + newArrow.transform.position;
+            nextNoteRate = Random.Range(1, 5);
         }
     }
 
