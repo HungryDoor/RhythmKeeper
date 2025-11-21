@@ -7,7 +7,6 @@ public class ArrowScript : MonoBehaviour
     private AudioSource daSound;
     private Color baseColor;
     private int fadeTime;
-    private float hightLocation;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -17,7 +16,6 @@ public class ArrowScript : MonoBehaviour
         daSound.SetScheduledStartTime(0.2);
         GameManager.Instance.ArrowConnector(gameObject);
         GameManager.Instance.InputAction += OnClick;
-        hightLocation = gameObject.transform.position.y;
         baseColor = daColor.color;
     }
 

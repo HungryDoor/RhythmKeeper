@@ -3,13 +3,12 @@ using UnityEngine;
 public class HitArrowScript : MonoBehaviour
 {
     private Vector3 pos;
-
     public float arrowSpeed;
 
     private void Start()
     {
         pos = transform.position;
-        arrowSpeed = 0.18f;
+        arrowSpeed = HitArrowManager.Instance.GetSpeed();
     }
     private void FixedUpdate()
     {
@@ -22,5 +21,10 @@ public class HitArrowScript : MonoBehaviour
         {
             HitArrowManager.Instance.ArrowWasHit(gameObject);
         }
+    }
+
+    public void SetSpeed(float daSpeed) 
+    {
+        arrowSpeed = daSpeed;
     }
 }

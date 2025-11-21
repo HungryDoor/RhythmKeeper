@@ -1,8 +1,6 @@
-using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -21,7 +19,8 @@ public class HitArrowManager : MonoBehaviour
 
     // keep track of if the player has failed or not and the rate of which the next note appears
     bool GameOverYeah;
-    int nextNoteRate;
+    int nextNoteRate, speedUp;
+    float noteSpeed;
 
     // hold info on spawnable prefab arrows to hit
     public GameObject HitArrowLeft, HitArrowRight, HitArrowUp, HitArrowDown;
@@ -65,6 +64,8 @@ public class HitArrowManager : MonoBehaviour
 
         currentFixedUpdate = -4;
         nextNoteRate = 1;
+        speedUp = 0;
+        noteSpeed = 0.15f;
         GameOverYeah = false;
         startPos = gameObject.transform.position;
 
@@ -101,8 +102,9 @@ public class HitArrowManager : MonoBehaviour
                     DownList.Add(newArrow);
                     break;
             }
+            
             newArrow.transform.position = startPos + newArrow.transform.position;
-            nextNoteRate = Random.Range(1, 5);
+            nextNoteRate = Random.Range((int)(20.0 * noteSpeed), 5);
         }
     }
 
@@ -141,6 +143,17 @@ public class HitArrowManager : MonoBehaviour
             Destroy(hitArrow);
         }
         catch { percentOffAlarm?.Invoke(1000.0f); }
+    }
+
+    public float GetSpeed()
+    {
+        speedUp++;
+        if(speedUp >= 8)
+        {
+            speedUp = 0;
+            noteSpeed += 0.01f;
+        }
+        return noteSpeed;
     }
 
     public void EndGameClear()
