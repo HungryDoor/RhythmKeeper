@@ -5,31 +5,25 @@ public class MainMenuManager : MonoBehaviour
 {
 
     public TextMeshProUGUI modeText;
-    public int playMode = 0;
+    public int daFile = 0;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
-        
+        PlayerPrefs.SetString("SaveFile", "1");
     }
 
     public void OnModeButtonPressed()
     {
-        playMode = Mathf.Abs(playMode - 1);
+        daFile = (daFile + 1) % 3;
 
-        if (playMode == 0)
-        {
-            modeText.text = "MODE: SOLO";
-        }
-        else if (playMode == 1) 
-        {
-            modeText.text = "MODE: VERSUS";
-        }
+        modeText.text = "SAVEFILE: " + (daFile + 1);
+        
     }
-
-    //SceneManager.LoadScene("SampleScene");
+    
     public void OnPlayButtonPressed()
     {
+        PlayerPrefs.SetString("SaveFile",""+daFile);
+        PlayerPrefs.Save();
         SceneManager.LoadScene("GamePlay");
     }
 }

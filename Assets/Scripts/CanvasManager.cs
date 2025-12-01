@@ -5,8 +5,8 @@ using UnityEngine.SceneManagement;
 public class CanvasManager : MonoBehaviour
 {
     public GameObject pauseMenu;
-    public TextMeshProUGUI scoreText, pauseText, resumeText, quitText;
-    int scoreNumber;
+    public TextMeshProUGUI highScoreText, scoreText, pauseText, resumeText, quitText;
+    int scoreNumber, bestScore;
     bool activeMenu, gameOverYeah;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -16,7 +16,9 @@ public class CanvasManager : MonoBehaviour
         activeMenu = false;
         pauseMenu.SetActive(activeMenu);
         scoreNumber = 0;
+        bestScore = (DatabaseManager.Instance.LoadPlayerData(PlayerPrefs.GetString("SaveFile"))).HighScore;
         scoreText.text = "0";
+        highScoreText.text = "BEST: " + bestScore;
         HitArrowManager.Instance.percentOffAlarm += UpdateScore;
     }
 
@@ -34,6 +36,12 @@ public class CanvasManager : MonoBehaviour
         if(percentOff < 1)
         {
             scoreNumber += 100 * (int)(10.1f * (1.0f - percentOff));
+
+            if (scoreNumber > bestScore) 
+            {
+                highScoreText.text = "BEST: " + scoreNumber;
+            }
+
             scoreText.text = scoreNumber.ToString();
         }
 
@@ -46,6 +54,8 @@ public class CanvasManager : MonoBehaviour
             pauseMenu.SetActive(true);
 
             HitArrowManager.Instance.EndGameClear();
+
+            DatabaseManager.Instance.SavePlayerData(scoreNumber);
 
             Invoke("ReturnHome", 5);
 
