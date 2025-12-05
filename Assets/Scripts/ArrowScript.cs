@@ -4,7 +4,6 @@ using UnityEngine.U2D;
 public class ArrowScript : MonoBehaviour
 {
     private SpriteShapeRenderer daColor;
-    private AudioSource daSound;
     private Color baseColor;
     private int fadeTime;
 
@@ -12,8 +11,6 @@ public class ArrowScript : MonoBehaviour
     void Start()
     {
         daColor = GetComponent<SpriteShapeRenderer>();
-        daSound = GetComponent<AudioSource>();
-        daSound.SetScheduledStartTime(0.2);
         GameManager.Instance.ArrowConnector(gameObject);
         GameManager.Instance.InputAction += OnClick;
         baseColor = daColor.color;
@@ -23,7 +20,6 @@ public class ArrowScript : MonoBehaviour
     {
         if (arrowName == gameObject)
         {
-            daSound.Play();
             daColor.color = new Color(1.0f,1.0f,1.0f,1.0f);
             fadeTime = 15;
             Glow();

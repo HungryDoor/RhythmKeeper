@@ -65,7 +65,7 @@ public class HitArrowManager : MonoBehaviour
         currentFixedUpdate = -4;
         nextNoteRate = 1;
         speedUp = 0;
-        noteSpeed = 0.15f;
+        noteSpeed = 0.2f;
         GameOverYeah = false;
         startPos = gameObject.transform.position;
 
@@ -82,29 +82,37 @@ public class HitArrowManager : MonoBehaviour
 
         if(currentFixedUpdate == 0 && !GameOverYeah)
         {
-            GameObject newArrow = null;
-            switch (Random.Range(0, 4))
+            int doublesChance = Random.Range(0,7);
+            int arrowPosition = Random.Range(0, 4);
+            for(int u = 0; u < 2; u++)
             {
-                case 0:
-                    newArrow = Instantiate<GameObject>(HitArrowLeft);
-                    LeftList.Add(newArrow);
-                    break;
-                case 1:
-                    newArrow = Instantiate<GameObject>(HitArrowRight);
-                    RightList.Add(newArrow);
-                    break;
-                case 2:
-                    newArrow = Instantiate<GameObject>(HitArrowUp);
-                    UpList.Add(newArrow);
-                    break;
-                case 3:
-                    newArrow = Instantiate<GameObject>(HitArrowDown);
-                    DownList.Add(newArrow);
-                    break;
+                GameObject newArrow = null;
+                switch (arrowPosition % 4)
+                {
+                    case 0:
+                        newArrow = Instantiate<GameObject>(HitArrowLeft);
+                        LeftList.Add(newArrow);
+                        break;
+                    case 1:
+                        newArrow = Instantiate<GameObject>(HitArrowRight);
+                        RightList.Add(newArrow);
+                        break;
+                    case 2:
+                        newArrow = Instantiate<GameObject>(HitArrowUp);
+                        UpList.Add(newArrow);
+                        break;
+                    case 3:
+                        newArrow = Instantiate<GameObject>(HitArrowDown);
+                        DownList.Add(newArrow);
+                        break;
+                }
+
+                newArrow.transform.position = startPos + newArrow.transform.position;
+
+                if(doublesChance != 6) { u = 4; }
+                else { arrowPosition += Random.Range(1,3); }
             }
-            
-            newArrow.transform.position = startPos + newArrow.transform.position;
-            nextNoteRate = Random.Range((int)(20.0 * noteSpeed), 5);
+            nextNoteRate = Random.Range((int)(5.0 * noteSpeed), 5);
         }
     }
 

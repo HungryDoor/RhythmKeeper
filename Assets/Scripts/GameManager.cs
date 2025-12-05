@@ -73,17 +73,17 @@ public class GameManager : MonoBehaviour
             InputAction?.Invoke(aLeft);
         }
 
-        else if (Input.GetKeyDown(KeyCode.RightArrow) == true)
+        if (Input.GetKeyDown(KeyCode.RightArrow) == true)
         {
             InputAction?.Invoke(aRight);
         }
 
-        else if (Input.GetKeyDown(KeyCode.DownArrow) == true)
+        if (Input.GetKeyDown(KeyCode.DownArrow) == true)
         {
             InputAction?.Invoke(aDown);
         }
 
-        else if (Input.GetKeyDown(KeyCode.UpArrow) == true)
+        if (Input.GetKeyDown(KeyCode.UpArrow) == true)
         {
             InputAction?.Invoke(aUp);
         }

@@ -14,7 +14,7 @@ public class MainMenuManager : MonoBehaviour
 
     public void OnModeButtonPressed()
     {
-        daFile = (daFile + 1) % 3;
+        daFile = (daFile + 1) % 5;
 
         modeText.text = "SAVEFILE: " + (daFile + 1);
         
